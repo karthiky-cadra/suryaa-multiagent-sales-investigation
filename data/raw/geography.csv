@@ -1,0 +1,5 @@
+territory_id,territory_name,region,known_aliases
+T01,Mumbai,West,Bombay
+T02,Pune,West,
+T03,Delhi,North,New Delhi|Delhi NCR
+T04,Lucknow,North,LKO

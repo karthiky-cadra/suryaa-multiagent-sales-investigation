@@ -1,0 +1,6 @@
+distributor_id,distributor_name,territory_id,contact_phone
+D101,Sai Agencies,T01,+91 98200 11001
+D102,Deccan Traders,T02,+91 98220 22002
+D103,Capital Distributors,T03,+91 98110 33003
+D104,Awadh Sales Corp,T04,+91 94150 44004
+ZZ999,PIPELINE CANARY - DO NOT REPORT,T01,0000000000

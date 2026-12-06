@@ -211,7 +211,8 @@ class Assistant:
         if rec is None or rec["status"] != "PENDING_APPROVAL":
             return None
         if approved:
-            rec.update(status="OK", answer=rec["answer"].replace("DRAFT recovery plan", f"APPROVED recovery plan (by {approver})", 1))
+            answer = rec["answer"].replace(", pending regional manager approval", "", 1)
+            rec.update(status="OK", answer=answer.replace("DRAFT recovery plan", f"APPROVED recovery plan (by {approver})", 1))
         else:
             rec.update(status="ABSTAINED", answer=f"Recommendation rejected by {approver}; not issued.")
         return rec

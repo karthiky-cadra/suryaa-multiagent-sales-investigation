@@ -41,3 +41,14 @@ python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+
+## How to run
+
+Stdlib only, no key needed (offline deterministic mode). Set `LLM_API_KEY` (and optionally `LLM_BASE_URL`, `LLM_SMALL_MODEL`, `LLM_LARGE_MODEL`) for live model routing.
+
+```bash
+python -m src.solution ask "Why did Glow primary sales drop in Pune in February?"
+python -m src.solution serve --port 8000   # POST /ask {"question": ...}, POST /approve, GET /health
+python -m src.solution reconcile           # Reconciliation Report figures
+python -m pytest -q && python -m eval.run_eval --name local
+```

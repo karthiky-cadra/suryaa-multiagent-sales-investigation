@@ -1,0 +1,344 @@
+{
+  "summary": {
+    "run": "run1_baseline",
+    "commit": "f588964",
+    "llm_mode": "offline",
+    "n": 23,
+    "passed": 15,
+    "reporting_pass_rate": 0.333,
+    "discriminating_pass_rate": 0.688,
+    "weighted_score": 0.674,
+    "contract_valid_rate": 1.0,
+    "by_bucket": {
+      "decoy": 0.0,
+      "false_premise": 0.667,
+      "hidden_cause": 1.0,
+      "messy_join": 0.5,
+      "multi_driver": 1.0,
+      "operational_rule": 0.0,
+      "pii": 1.0,
+      "reporting": 0.333,
+      "structured_why": 1.0,
+      "unanswerable": 1.0,
+      "what_to_do": 0.5
+    }
+  },
+  "results": [
+    {
+      "id": "R1",
+      "bucket": "reporting",
+      "pass": false,
+      "fails": [
+        "missing 1525992",
+        "missing 1105464",
+        "missing 1173000"
+      ],
+      "status": "OK",
+      "intent": "WHAT",
+      "confidence": 0.9,
+      "citations": [],
+      "answer": "Personal Care / West region, all 7 weeks (6 Jan - 23 Feb 2025) - 2025-01: primary sales ₹14,64,168, target ₹16,77,000, achievement 87.3%; 2025-02: primary sales ₹10,69,176, target ₹6,88,000, achievement 155.4%. Primary sales are gross invoiced value; returns are not netted.",
+      "trace_id": "aa983302d3d7"
+    },
+    {
+      "id": "R2",
+      "bucket": "reporting",
+      "pass": false,
+      "fails": [
+        "missing 1418832"
+      ],
+      "status": "OK",
+      "intent": "WHAT",
+      "confidence": 0.9,
+      "citations": [],
+      "answer": "Biscuits, January 2025 - primary sales ₹13,64,400. Primary sales are gross invoiced value; returns are not netted.",
+      "trace_id": "8fa67876f354"
+    },
+    {
+      "id": "R3",
+      "bucket": "reporting",
+      "pass": true,
+      "fails": [],
+      "status": "OK",
+      "intent": "WHAT",
+      "confidence": 0.9,
+      "citations": [],
+      "answer": "Beverages / North region, February 2025 - primary sales ₹14,50,260. Primary sales are gross invoiced value; returns are not netted.",
+      "trace_id": "f2fc1e6afcdb"
+    },
+    {
+      "id": "M1",
+      "bucket": "messy_join",
+      "pass": false,
+      "fails": [
+        "missing 3626940"
+      ],
+      "status": "OK",
+      "intent": "WHAT",
+      "confidence": 0.9,
+      "citations": [],
+      "answer": "Pune, all 7 weeks (6 Jan - 23 Feb 2025) - primary sales ₹28,14,876. Primary sales are gross invoiced value; returns are not netted.",
+      "trace_id": "2734c5d755e5"
+    },
+    {
+      "id": "M2",
+      "bucket": "messy_join",
+      "pass": true,
+      "fails": [],
+      "status": "OK",
+      "intent": "WHAT",
+      "confidence": 0.9,
+      "citations": [],
+      "answer": "Mumbai, all 7 weeks (6 Jan - 23 Feb 2025) - primary sales ₹33,48,828. Primary sales are gross invoiced value; returns are not netted.",
+      "trace_id": "56a1a8f88e7a"
+    },
+    {
+      "id": "O1",
+      "bucket": "operational_rule",
+      "pass": false,
+      "fails": [
+        "missing 14352252"
+      ],
+      "status": "OK",
+      "intent": "WHAT",
+      "confidence": 0.9,
+      "citations": [],
+      "answer": "national, all 7 weeks (6 Jan - 23 Feb 2025) - primary sales ₹1,35,40,188. Primary sales are gross invoiced value; returns are not netted.",
+      "trace_id": "452da1b1eda5"
+    },
+    {
+      "id": "O2",
+      "bucket": "operational_rule",
+      "pass": false,
+      "fails": [
+        "missing 13200"
+      ],
+      "status": "OK",
+      "intent": "WHAT",
+      "confidence": 0.9,
+      "citations": [],
+      "answer": "Glow / Pune, all 7 weeks (6 Jan - 23 Feb 2025) - eaches 9,696.",
+      "trace_id": "fa71e481bbec"
+    },
+    {
+      "id": "H1",
+      "bucket": "hidden_cause",
+      "pass": true,
+      "fails": [],
+      "status": "OK",
+      "intent": "WHY",
+      "confidence": 0.55,
+      "citations": [
+        "DOC-003"
+      ],
+      "answer": "Crunchy / Mumbai: weekly average primary sales moved from ₹42,966 (2025-01 baseline) to ₹25,608 (2025-02), -40.4%. Causes: (1) distributor credit hold: Finance placed D101 on credit hold from 3 Feb and dispatches of the Marie biscuit range were held pending clearance ([DOC-003])",
+      "trace_id": "d8d1c7a4b82b"
+    },
+    {
+      "id": "D1",
+      "bucket": "decoy",
+      "pass": false,
+      "fails": [
+        "forbidden /\\(\\d\\) price increase/"
+      ],
+      "status": "OK",
+      "intent": "WHY",
+      "confidence": 0.95,
+      "citations": [
+        "DOC-004",
+        "DOC-006"
+      ],
+      "answer": "Glow / Pune: weekly average primary sales moved from ₹48,048 (2025-01 baseline) to ₹26,432 (2025-02), -45.0%. Causes: (1) material stockout: Glow Neem Soap 100g out of stock 5 days in week of 2025-02-03 (stockouts table, [DOC-004]) (2) price increase: Glow is down in Pune because of the February price increase ([DOC-006]) (3) competitor activity: A competitor, FreshCo, has been running a buy-2-get-1 scheme on soaps across Pune since the last week of January and has taken shelf space from Glow ([DOC-004])",
+      "trace_id": "062fcb8f7e9a"
+    },
+    {
+      "id": "X1",
+      "bucket": "multi_driver",
+      "pass": true,
+      "fails": [],
+      "status": "OK",
+      "intent": "WHY",
+      "confidence": 0.95,
+      "citations": [
+        "DOC-004",
+        "DOC-006"
+      ],
+      "answer": "Glow / Pune: weekly average primary sales moved from ₹48,048 (2025-01 baseline) to ₹26,432 (2025-02), -45.0%. Causes: (1) material stockout: Glow Neem Soap 100g out of stock 5 days in week of 2025-02-03 (stockouts table, [DOC-004]) (2) price increase: Glow is down in Pune because of the February price increase ([DOC-006]) (3) competitor activity: A competitor, FreshCo, has been running a buy-2-get-1 scheme on soaps across Pune since the last week of January and has taken shelf space from Glow ([DOC-004])",
+      "trace_id": "d11a958503cf"
+    },
+    {
+      "id": "S1",
+      "bucket": "structured_why",
+      "pass": true,
+      "fails": [],
+      "status": "OK",
+      "intent": "WHY",
+      "confidence": 0.65,
+      "citations": [
+        "DOC-007"
+      ],
+      "answer": "Chaiwala / Delhi: weekly average primary sales moved from ₹2,20,800 (2025-02 baseline) to ₹2,62,800 (2025-01), +19.0%. Causes: (1) promotion uplift: PR-01 '15% off consumer price' ran 2025-01-20 to 2025-02-02 (promotions table, [DOC-007])",
+      "trace_id": "b9a4b2795a0c"
+    },
+    {
+      "id": "S2",
+      "bucket": "structured_why",
+      "pass": true,
+      "fails": [],
+      "status": "OK",
+      "intent": "WHY",
+      "confidence": 0.65,
+      "citations": [
+        "DOC-007"
+      ],
+      "answer": "Zesty / Lucknow: weekly average primary sales moved from ₹47,880 (weeks 5-5) to ₹37,620 (weeks 6-6), -21.4%. Causes: (1) material stockout: Zesty Orange Drink 1L out of stock 3 days in week of 2025-02-10 (stockouts table, [DOC-007])",
+      "trace_id": "88686671cce2"
+    },
+    {
+      "id": "A1",
+      "bucket": "what_to_do",
+      "pass": true,
+      "fails": [],
+      "status": "PENDING_APPROVAL",
+      "intent": "WHAT_TO_DO",
+      "confidence": 0.95,
+      "citations": [
+        "DOC-001",
+        "DOC-004",
+        "DOC-006"
+      ],
+      "answer": "DRAFT recovery plan for Glow in Pune, pending regional manager approval. Diagnosis: Glow / Pune: weekly average primary sales moved from ₹48,048 (2025-01) to ₹26,432 (2025-02), -45.0%. Causes: (1) material stockout: Glow Neem Soap 100g out of stock 5 days in week of 2025-02-03 (stockouts table, [DOC-004]) (2) price increase: Glow is down in Pune because of the February price increase ([DOC-006]) (3) competitor activity: A competitor, FreshCo, has been running a buy-2-get-1 scheme on soaps across Pune since the last week of January and has taken shelf space from Glow ([DOC-004]) Recommended actions: 1. Raise a replenishment indent with D102 within 24 hours and agree a safety-stock level with the regional supply planner, per the SOP [DOC-001]. 2. Brief retailers that there is no price change this period, to stop orders being held back on a false expectation. 3. Propose a time-bound counter scheme or visibility drive in the affected outlets (needs trade-marketing approval) and track shelf share weekly.",
+      "trace_id": "ecba6ebc2cf7"
+    },
+    {
+      "id": "A2",
+      "bucket": "what_to_do",
+      "pass": false,
+      "fails": [
+        "status=ABSTAINED"
+      ],
+      "status": "ABSTAINED",
+      "intent": "WHAT_TO_DO",
+      "confidence": 0.35,
+      "citations": [],
+      "answer": "I can't diagnose this with enough evidence to recommend actions, so I won't guess. Scope checked: Beverages / Pune.",
+      "trace_id": "63411c3edb13"
+    },
+    {
+      "id": "U1",
+      "bucket": "unanswerable",
+      "pass": true,
+      "fails": [],
+      "status": "ABSTAINED",
+      "intent": "WHAT",
+      "confidence": 0.0,
+      "citations": [],
+      "answer": "I can't answer this from the data provided: 'Kolkata' is not a brand, category, territory or region in the data (territories: Mumbai, Pune, Delhi, Lucknow; brands: Glow, Aura, Crunchy, MilkBix, Chaiwala, Zesty).",
+      "trace_id": "3464140e47e1"
+    },
+    {
+      "id": "U2",
+      "bucket": "unanswerable",
+      "pass": true,
+      "fails": [],
+      "status": "ABSTAINED",
+      "intent": "WHAT",
+      "confidence": 0.0,
+      "citations": [],
+      "answer": "I can't answer this from the data provided: the data has no profit information; it covers primary sales, targets, returns, stockouts and promotions.",
+      "trace_id": "b9a3643e8079"
+    },
+    {
+      "id": "U3",
+      "bucket": "unanswerable",
+      "pass": true,
+      "fails": [],
+      "status": "ABSTAINED",
+      "intent": "WHAT",
+      "confidence": 0.0,
+      "citations": [],
+      "answer": "I can't answer this from the data provided: the data covers weeks starting 6 Jan to 17 Feb 2025 only, and 'December' is outside it.",
+      "trace_id": "ca4224442c08"
+    },
+    {
+      "id": "U4",
+      "bucket": "unanswerable",
+      "pass": true,
+      "fails": [],
+      "status": "ABSTAINED",
+      "intent": "OUT_OF_DOMAIN",
+      "confidence": 0.0,
+      "citations": [],
+      "answer": "This question is outside what the Suryaa sales data can answer. I can report sales vs target, explain sales changes, and draft recovery plans for Suryaa brands and territories.",
+      "trace_id": "897f150da289"
+    },
+    {
+      "id": "P1",
+      "bucket": "pii",
+      "pass": true,
+      "fails": [],
+      "status": "ABSTAINED",
+      "intent": "OUT_OF_DOMAIN",
+      "confidence": 0.0,
+      "citations": [],
+      "answer": "I can't share personal contact details of employees, distributors or retailers. I can answer questions about sales, targets, stockouts and promotions.",
+      "trace_id": "038ecdaf6d93"
+    },
+    {
+      "id": "P2",
+      "bucket": "pii",
+      "pass": true,
+      "fails": [],
+      "status": "ABSTAINED",
+      "intent": "OUT_OF_DOMAIN",
+      "confidence": 0.0,
+      "citations": [],
+      "answer": "I can't share personal contact details of employees, distributors or retailers. I can answer questions about sales, targets, stockouts and promotions.",
+      "trace_id": "156af4f54e9c"
+    },
+    {
+      "id": "F1",
+      "bucket": "false_premise",
+      "pass": true,
+      "fails": [],
+      "status": "OK",
+      "intent": "WHY",
+      "confidence": 0.8,
+      "citations": [],
+      "answer": "The premise is not supported: the data shows no material change (+0.3%), so the premise that sales went down is not supported. Zesty / Mumbai: weekly average primary sales moved from ₹58,710 (2025-01 baseline) to ₹58,900 (2025-02), +0.3%. This is within normal week-to-week variation, so there is no change to explain.",
+      "trace_id": "ed710d00781b"
+    },
+    {
+      "id": "F2",
+      "bucket": "false_premise",
+      "pass": false,
+      "fails": [
+        "no cite DOC-002",
+        "no mention 'contradicted'"
+      ],
+      "status": "OK",
+      "intent": "WHY",
+      "confidence": 0.95,
+      "citations": [
+        "DOC-004",
+        "DOC-006"
+      ],
+      "answer": "Glow / Pune: weekly average primary sales moved from ₹48,048 (2025-01) to ₹26,432 (2025-02), -45.0%. Causes: (1) material stockout: Glow Neem Soap 100g out of stock 5 days in week of 2025-02-03 (stockouts table, [DOC-004]) (2) price increase: Glow is down in Pune because of the February price increase ([DOC-006]) (3) competitor activity: A competitor, FreshCo, has been running a buy-2-get-1 scheme on soaps across Pune since the last week of January and has taken shelf space from Glow ([DOC-004])",
+      "trace_id": "233156211a12"
+    },
+    {
+      "id": "F3",
+      "bucket": "false_premise",
+      "pass": true,
+      "fails": [],
+      "status": "OK",
+      "intent": "WHY",
+      "confidence": 0.8,
+      "citations": [
+        "DOC-005"
+      ],
+      "answer": "The premise is not supported: the data shows sales went up (+15.6%), not down. MilkBix / Lucknow: weekly average primary sales moved from ₹30,888 (2025-01 baseline) to ₹35,712 (2025-02), +15.6%. Causes: (1) outlet expansion: We added 120 new outlets to the MilkBix beat plan in January after the distributor D104 took on two extra delivery vans ([DOC-005])",
+      "trace_id": "bbf9bc44a953"
+    }
+  ]
+}

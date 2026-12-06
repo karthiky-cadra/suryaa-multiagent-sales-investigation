@@ -66,8 +66,12 @@ class TerritoryResolver:
         return self.by_key.get(_norm(raw))
 
 
-# Aliases the data dictionary lists that the geography master's known_aliases column misses.
-FIELD_ALIASES: dict[str, str] = {}
+# Aliases listed in the data dictionary ("Known messiness"). The geography master's
+# known_aliases column misses some of them (Poona), and an unmapped spelling silently drops
+# the row, so the dictionary list is applied on top of the master.
+FIELD_ALIASES: dict[str, str] = {
+    "Bombay": "Mumbai", "Poona": "Pune", "New Delhi": "Delhi", "Delhi NCR": "Delhi", "LKO": "Lucknow",
+}
 
 
 def territory_aliases() -> dict[str, str]:

@@ -381,6 +381,8 @@ CAUSES = {  # cause type -> (pattern, direction of sales impact)
     "outlet_expansion": (r"new outlets|beat plan", "up"),
 }
 AUTHORITY = {"sop": 3, "circular": 3, "review_notes": 2, "market_visit": 2, "email": 1}
+NEGATION = re.compile(r"\b(deferred|postponed|no change|withdrawn|cancell?ed|did not happen|not implemented|"
+                      r"rolled back|unchanged)\b", re.I)
 
 
 def _sentences(text: str) -> list[str]:
@@ -399,11 +401,25 @@ def doc_claims(docs: list[dict], brand_terms: set[str], terr_terms: set[str]) ->
             if not brand_terms & st:
                 continue
             for cause, (pat, direction) in CAUSES.items():
-                if re.search(pat, sent, re.I):
+                if re.search(pat, sent, re.I) and not NEGATION.search(sent):
                     claims.append({"cause": cause, "direction": direction, "doc_id": d["doc_id"],
                                    "type": d.get("type", ""), "authority": AUTHORITY.get(d.get("type"), 1),
                                    "date": d.get("date", ""), "text": sent})
     return claims
+
+
+def refutations(docs: list[dict], brand_terms: set[str]) -> list[dict]:
+    """Sentences that deny a cause for this brand, e.g. 'price revision ... deferred'.
+    Circulars and SOPs are national, so no territory match is required."""
+    out = []
+    for d in docs:
+        for sent in _sentences(d["text"]):
+            if brand_terms & set(_tokens(sent)) and NEGATION.search(sent):
+                for cause, (pat, _) in CAUSES.items():
+                    if re.search(pat, sent, re.I):
+                        out.append({"cause": cause, "doc_id": d["doc_id"], "text": sent,
+                                    "authority": AUTHORITY.get(d.get("type"), 1)})
+    return out
 
 
 # --------------------------------------------------------------------------- investigator (WHY)
@@ -515,6 +531,25 @@ def investigate(q: str, e: Entities, con, cat: Catalog, retriever: Retriever, ex
     brand_terms = set(_tokens(brand)) | sku_words | set(_tokens(cat.brands[brand]))
     terr_terms = set(_tokens(" ".join([territory, *alias_words, *t["distributors"]])))
     claims = doc_claims(docs, brand_terms, terr_terms)
+    # Verify each doc claim: look specifically for documents that deny it (decoy check).
+    check_docs = {d["doc_id"]: d for d in docs}
+    for c in claims:
+        for d in retriever.search([brand, *re.sub(r"[^a-z ]", " ", CAUSES[c["cause"]][0]).split()]):
+            check_docs.setdefault(d["doc_id"], d)
+    denials = refutations(list(check_docs.values()), brand_terms)
+    rejected: dict[str, dict] = {}
+    kept = []
+    for c in claims:
+        refs = [r for r in denials if r["cause"] == c["cause"] and r["authority"] >= c["authority"]]
+        if refs:
+            r = rejected.setdefault(c["cause"], {"cause": c["cause"], "docs": [], "refuted_by": []})
+            r["docs"] = sorted(set(r["docs"]) | {c["doc_id"]})
+            r["refuted_by"] = sorted(set(r["refuted_by"]) | {x["doc_id"] for x in refs})
+        else:
+            kept.append(c)
+    claims = kept
+    a["rejected"] = list(rejected.values())
+    span["rejected_claims"] = a["rejected"]
     causes: dict[str, dict] = {}
     for s in structured_causes(con, cat, brand, territory, recent, prior):
         causes[s["cause"]] = {**s, "sources": [s["source"]], "docs": [], "authority": 3}
@@ -533,7 +568,8 @@ def investigate(q: str, e: Entities, con, cat: Catalog, retriever: Retriever, ex
             entry["sources"].append(c["doc_id"])
         entry["authority"] = max(entry["authority"], c["authority"])
     a["causes"] = [c for c in causes.values() if c["direction"] == direction]
-    a["citations"] = sorted({d for c in a["causes"] for d in c["docs"]} | {d for r in a["rejected"] for d in r["docs"]})
+    a["citations"] = sorted({d for c in a["causes"] for d in c["docs"]}
+                            | {d for r in a["rejected"] for d in r["docs"] + r["refuted_by"]})
     a["confidence"] = score_confidence(a)
     return a
 
@@ -588,7 +624,7 @@ def why_answer(a: dict, premise: str | None) -> str:
         tables = [s for s in c["sources"] if not s.startswith("DOC-")]
         src = ", ".join(tables + ([docs] if docs else []))
         detail = c["detail"] if len(c["detail"]) <= 160 else c["detail"][:157] + "..."
-        lines.append(f"({i}) {CAUSE_LABEL.get(c['cause'], c['cause'])}: {detail} ({src})")
+        lines.append(f"({i}) {CAUSE_LABEL.get(c['cause'], c['cause'])}: {detail} ({src}).")
     body = " Causes: " + " ".join(lines) if lines else " No cause is supported by the data or documents."
     for r in a["rejected"]:
         body += (f" Checked and rejected: {CAUSE_LABEL.get(r['cause'], r['cause'])} claimed in "

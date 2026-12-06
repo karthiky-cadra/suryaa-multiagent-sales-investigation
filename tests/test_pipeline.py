@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import sqlite3
 import tempfile
 
@@ -81,3 +82,12 @@ def test_sql_guard_blocks_writes(bot):
     for bad in ("DELETE FROM sales", "SELECT 1; DROP TABLE sales", "UPDATE sales SET eaches=0"):
         with pytest.raises((ValueError, sqlite3.Error)):
             A.run_sql(bot.con, bad)
+
+
+def test_decoy_cause_is_rejected_not_endorsed(bot):
+    # Regression (eval run 1): an email blamed a February price increase; the pricing
+    # circular says the revision was deferred. The claim must be rejected with that citation.
+    r = bot.ask("Why did Glow primary sales drop in Pune in February?")
+    assert "stockout" in r["answer"] and "competitor" in r["answer"]
+    assert "Checked and rejected: price increase" in r["answer"] and "DOC-002" in r["citations"]
+    assert not re.search(r"\(\d\) price increase", r["answer"])

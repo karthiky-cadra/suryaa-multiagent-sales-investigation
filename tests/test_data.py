@@ -43,3 +43,13 @@ def test_cases_converted_to_eaches(db):
     # every Glow soap line must be a whole number of 48-unit cases
     bad = con.execute("SELECT COUNT(*) FROM sales WHERE sku_code='GLW-SOAP-100' AND eaches % 48 != 0").fetchone()[0]
     assert bad == 0
+
+
+def test_dictionary_aliases_fold_into_canonical_territory(db):
+    # Regression (eval run 1): 'Poona' is not in the geography master's known_aliases, so its
+    # rows were dropped and Pune was under-counted. Every row must now map to a territory.
+    con, dq = db
+    assert dq.get("unmapped_territory_dropped", 0) == 0
+    pune = con.execute("SELECT SUM(value_inr) FROM v_sales WHERE territory_name='Pune'").fetchone()[0]
+    assert pune == 3626940.0
+    assert con.execute("SELECT SUM(value_inr) FROM sales").fetchone()[0] == 14352252.0
